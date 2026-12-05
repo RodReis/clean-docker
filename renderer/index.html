@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>Limpador WSL &amp; Docker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">L</span>
+      <b>Limpador</b>
+      <span class="pill">WSL &amp; Docker</span>
+    </div>
+    <button class="btn" id="refresh" title="Mede de novo o tamanho de cada item (não apaga nada)">Verificar</button>
+  </header>
+
+  <main id="list" aria-live="polite">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="eyebrow">Windows · WSL · Docker</div>
+        <h1>Limpeza de disco</h1>
+      </div>
+
+      <section class="kpis">
+        <article class="card kpi">
+          <div class="kpi-top"><span id="kDiskLabel">Espaço livre</span><span class="pill" id="kDiskPct">—</span></div>
+          <div class="kpi-value" id="kDisk">—</div>
+          <div class="progress"><i id="kDiskBar"></i></div>
+          <div class="kpi-sub" id="kDiskSub"></div>
+        </article>
+        <article class="card kpi">
+          <div class="kpi-top"><span>Recuperável com segurança</span></div>
+          <div class="kpi-value" id="kSafe">—</div>
+          <div class="kpi-sub" id="kSafeSub">Calculando…</div>
+        </article>
+        <article class="card kpi">
+          <div class="kpi-top"><span>Selecionado</span></div>
+          <div class="kpi-value" id="kSel">0 B</div>
+          <div class="kpi-sub" id="kSelSub">Nenhum item</div>
+        </article>
+      </section>
+
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Categorias"></nav>
+      <div id="groups" role="tabpanel"></div>
+    </div>
+  </main>
+
+  <footer class="bottom">
+    <label class="check all"><input type="checkbox" id="selAll" /><span></span>Selecionar seguros</label>
+    <div class="summary" id="summary">Nada selecionado</div>
+    <button class="btn" id="toggleLog">Registro</button>
+    <button class="btn primary" id="runSel" disabled>Excluir selecionados</button>
+  </footer>
+
+  <section class="log" id="logPanel" hidden>
+    <pre id="logText"></pre>
+  </section>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="cTitle"></h2>
+      <p id="cBody"></p>
+      <ul id="cList"></ul>
+      <div class="actions">
+        <button class="btn" value="cancel">Cancelar</button>
+        <button class="btn primary" id="cOk" value="ok">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="loading" id="loading" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+    <div class="card load-card">
+      <span class="logo big">L</span>
+      <h2 id="lTitle">Verificando seu computador</h2>
+      <p class="load-now" id="lNow">Detectando WSL, Docker e discos…</p>
+      <div class="load-pct"><b id="lPct">0%</b><span id="lCount"></span></div>
+      <div class="progress" id="lProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="lBar"></i></div>
+      <ul class="steps" id="lSteps"></ul>
+      <p class="load-note">Nada é apagado nesta etapa. Só estamos medindo o tamanho de cada item.</p>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-relevant="additions"></div>
+  <script src="app.js"></script>
+</body>
+</html>
