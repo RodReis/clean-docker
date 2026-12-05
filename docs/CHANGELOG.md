@@ -3,6 +3,8 @@
 > Controle de versão e de correções do Limpador WSL & Docker. Versionamento [SemVer](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORREÇÃO`.
 > Produto e requisitos: [PRD.md](./PRD.md).
 
+**Regra entre os dois documentos:** toda mudança, versão e correção é registrada **aqui**. O PRD fica sempre limpo: descreve o produto como ele é e só recebe inclusões.
+
 ## Como usar este documento
 
 **Nova versão**
@@ -41,6 +43,7 @@
 **Alterado**
 - Itens com várias pastas (Temporários do Windows, Temporários de CLIs de IA, VS Code) agora listam **cada pasta verificada** com o tamanho, ou "vazia" / "não encontrada". Em Temp, mostra quanto é apagável e quanto há no total (ex.: "75 MB apagáveis de 608 MB"). Quando há muitas pastas ausentes, elas viram uma linha só.
 - Temporários do Windows passou a incluir também `%WINDIR%\Temp`.
+- Documentação: o PRD passou a descrever só o estado atual do produto (sem versões nem histórico de mudanças); o histórico fica neste documento.
 
 **Corrigido**
 - BUG-010.

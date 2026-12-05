@@ -1,17 +1,16 @@
 # PRD: Limpador WSL & Docker
 
-> Documento vivo. Atualize sempre que uma decisão de produto mudar. O histórico de versões e de bugs fica em [CHANGELOG.md](./CHANGELOG.md).
+> Este documento descreve o produto **como ele é hoje**. Ele só recebe inclusões (requisitos, itens e ideias novas) e não registra mudanças, versões nem correções. Tudo isso vai para o [CHANGELOG.md](./CHANGELOG.md).
 
 | Campo | Valor |
 | :--- | :--- |
 | Produto | Limpador WSL & Docker (`Limpador.exe`) |
-| Versão atual | 1.0.1 |
 | Autor | Rodrigo Reis (RodReis) |
 | Plataforma | Windows 10/11 (x64), app desktop portátil |
 | Stack | Electron, HTML/CSS/JS puro (sem framework e sem etapa de build de front) |
 | Repositório | https://github.com/RodReis/clean-docker |
 | Licença | Uso não comercial (ver [LICENSE](../LICENSE)) |
-| Status | Em uso. Versão 1.0.1 publicada. |
+| Status | Em uso |
 
 ---
 
@@ -166,13 +165,12 @@ O `.exe` não é assinado: o SmartScreen pode avisar na primeira execução ("Ma
 | Layout dos discos do Docker Desktop mudar | Médio | Descoberta por registro e por busca de `.vhdx`, com vários locais |
 | `.exe` sem assinatura | Baixo | Documentado; assinatura fica no backlog |
 | Testado em uma única máquina | Médio | Ver backlog de testes |
-| Encerrar o `.exe` portátil à força deixa ~820 MB em `%TEMP%` (`LIM-005`) | Baixo | Fechar a janela normalmente limpa tudo; as sobras saem sozinhas depois de 2 dias |
+| Encerrar o `.exe` portátil à força deixa ~820 MB em `%TEMP%` | Baixo | Fechar a janela normalmente limpa tudo; as sobras saem sozinhas depois de 2 dias |
 
 ## 12. Backlog
 
 - [ ] Testar em máquinas sem WSL, sem Docker e com Windows 10.
 - [ ] Assinar o `.exe`.
-- [x] README público com captura de tela (1.0.1).
 - [ ] Atualizar `docs/tela.png` para mostrar a lista de pastas verificadas.
 - [ ] Opção de definir o prazo dos temporários (hoje fixo em 2 dias).
 - [ ] Opção de ignorar itens (lista de exclusões do usuário).
