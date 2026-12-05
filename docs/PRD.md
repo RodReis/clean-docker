@@ -5,13 +5,13 @@
 | Campo | Valor |
 | :--- | :--- |
 | Produto | Limpador WSL & Docker (`Limpador.exe`) |
-| Versão atual | 1.0.0 |
+| Versão atual | 1.0.1 |
 | Autor | Rodrigo Reis (RodReis) |
 | Plataforma | Windows 10/11 (x64), app desktop portátil |
 | Stack | Electron, HTML/CSS/JS puro (sem framework e sem etapa de build de front) |
 | Repositório | https://github.com/RodReis/clean-docker |
 | Licença | Uso não comercial (ver [LICENSE](../LICENSE)) |
-| Status | Em uso. Versão 1.0.0 publicada. |
+| Status | Em uso. Versão 1.0.1 publicada. |
 
 ---
 
@@ -50,6 +50,7 @@ Desenvolvedores no Windows que usam WSL2, Docker Desktop, Podman, Node, Python/u
 | RF-02 | Mostrar tela de carregamento com: o que está sendo medido, onde, porcentagem, contagem e lista de etapas. |
 | RF-03 | Botão **Verificar** repete a medição. |
 | RF-04 | Itens ausentes aparecem como "Não encontrado nesta máquina"; itens vazios, como "Vazio". Ambos ficam desabilitados. |
+| RF-06 | Itens com várias pastas listam cada pasta verificada com o tamanho, "vazia" ou "não encontrada". Em Temp, mostra "X apagáveis de Y". |
 | RF-05 | Mostrar o espaço livre do disco do sistema e quanto é recuperável com segurança. |
 
 ### 4.2 Exclusão
@@ -79,7 +80,7 @@ Desenvolvedores no Windows que usam WSL2, Docker Desktop, Podman, Node, Python/u
 | Windows | Playwright e Puppeteer | Remove os navegadores baixados | Seguro |
 | Windows | Cache do npm | Remove `_cacache` (preserva `_npx`) | Seguro |
 | Windows | VS Code: Crashpad e VSIX | Remove relatórios de falha e VSIX em cache (Code, Insiders, VSCodium) | Seguro |
-| Windows | Temporários do Windows | Remove itens de `%TEMP%` com mais de 2 dias (preserva `claude` e `opencode`) | Seguro |
+| Windows | Temporários do Windows | Remove itens de `%TEMP%` e `%WINDIR%\Temp` com mais de 2 dias (preserva `claude` e `opencode`) | Seguro |
 | Windows | Temporários de CLIs de IA | `tmp`/`cache` de `.gemini`, `.codex`, `.claude` | Seguro |
 | WSL | Imagens do Podman | Remove containers de build esquecidos e `image prune --all` | Seguro |
 | WSL | Cache do uv | Remove `~/.cache/uv` (aborta se algum venv aponta para ele) | Seguro |
@@ -165,12 +166,15 @@ O `.exe` não é assinado: o SmartScreen pode avisar na primeira execução ("Ma
 | Layout dos discos do Docker Desktop mudar | Médio | Descoberta por registro e por busca de `.vhdx`, com vários locais |
 | `.exe` sem assinatura | Baixo | Documentado; assinatura fica no backlog |
 | Testado em uma única máquina | Médio | Ver backlog de testes |
+| Encerrar o `.exe` portátil à força deixa ~820 MB em `%TEMP%` (`LIM-005`) | Baixo | Fechar a janela normalmente limpa tudo; as sobras saem sozinhas depois de 2 dias |
 
 ## 12. Backlog
 
 - [ ] Testar em máquinas sem WSL, sem Docker e com Windows 10.
 - [ ] Assinar o `.exe`.
-- [ ] README público com capturas de tela.
+- [x] README público com captura de tela (1.0.1).
+- [ ] Atualizar `docs/tela.png` para mostrar a lista de pastas verificadas.
+- [ ] Opção de definir o prazo dos temporários (hoje fixo em 2 dias).
 - [ ] Opção de ignorar itens (lista de exclusões do usuário).
 - [ ] Mostrar o espaço liberado acumulado (histórico).
 - [ ] Idioma inglês.

@@ -78,6 +78,35 @@ function hideLoading() {
 
 // ---------- render ----------
 
+function breakdownHtml(allRows) {
+  // Muitas pastas ausentes viram uma linha só, para não poluir.
+  const missing = allRows.filter((b) => b.state === 'missing');
+  const collapse = missing.length > 2;
+  const rows = collapse ? allRows.filter((b) => b.state !== 'missing') : allRows;
+  const summary = collapse
+    ? `<li class="missing"><code title="${esc(missing.map((b) => b.path).join('\n'))}">${missing.length} outras pastas</code><span>não encontradas</span></li>`
+    : '';
+  const lines = rows
+    .map((b) => {
+      let label;
+      let cls = '';
+      if (b.state === 'missing') {
+        label = 'não encontrada';
+        cls = 'missing';
+      } else if (b.size < 1024 && b.total < 1024) {
+        label = 'vazia';
+        cls = 'missing';
+      } else if (b.total > b.size) {
+        label = `${fmt(b.size)} apagáveis de ${fmt(b.total)}`;
+      } else {
+        label = fmt(b.size);
+      }
+      return `<li class="${cls}"><code title="${esc(b.path)}">${esc(b.path)}</code><span>${esc(label)}</span></li>`;
+    })
+    .join('');
+  return `<ul class="breakdown" aria-label="Pastas verificadas">${lines}${summary}</ul>`;
+}
+
 function renderRow(item) {
   const r = state.results[item.id];
   const st = state.status[item.id] || {};
@@ -117,7 +146,7 @@ function renderRow(item) {
     <div class="info">
       <div class="title">${esc(item.title)}${tags}</div>
       <div class="desc">${esc(item.description)}</div>
-      ${r?.detail ? `<div class="detail" title="${esc(r.detail)}">${esc(r.detail)}</div>` : ''}
+      ${r?.breakdown ? breakdownHtml(r.breakdown) : r?.detail ? `<div class="detail" title="${esc(r.detail)}">${esc(r.detail)}</div>` : ''}
       ${msg}
     </div>
     <div class="size">${sizeHtml}</div>

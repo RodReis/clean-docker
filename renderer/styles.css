@@ -144,6 +144,11 @@ select:focus-visible { outline: none; border-color: var(--text-primary); box-sha
 .title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 600; }
 .desc { color: var(--text-secondary); font-size: 13px; margin-top: 2px; }
 .detail { color: var(--text-muted); font: 400 11.5px var(--mono); margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.breakdown { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.breakdown li { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: var(--text-secondary); }
+.breakdown code { font: 400 11.5px var(--mono); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.breakdown span { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+.breakdown li.missing span { color: var(--text-muted); font-weight: 400; }
 .msg { font-size: 12.5px; font-weight: 500; margin-top: 6px; }
 .msg.ok { color: var(--ok-text); }
 .msg.err { color: var(--err-text); }

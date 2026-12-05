@@ -40,12 +40,29 @@ function dirItem(meta, resolvePaths, keep) {
   return {
     ...meta,
     async scan(ctx) {
-      const { dirs, entries } = await entriesOf(ctx);
-      const present = await Promise.all(dirs.map(S.exists));
-      if (!present.some(Boolean)) return unavailable('Não encontrado nesta máquina');
-      const sizes = await Promise.all(entries.map((e) => S.sizeOf(e)));
-      const shown = dirs.filter((_, i) => present[i]).map(S.short).join('  ·  ');
-      return sized(sizes.reduce((a, b) => a + b, 0), shown);
+      const dirs = await resolvePaths(ctx);
+      // Uma linha por pasta, para o usuário ver exatamente o que foi verificado.
+      const rows = await Promise.all(
+        dirs.map(async (dir) => {
+          const label = S.short(dir);
+          if (!(await S.exists(dir))) return { path: label, state: 'missing', size: 0, total: 0 };
+          const all = await listEntries(dir);
+          const flags = keep ? await Promise.all(all.map((p) => keep(p).catch(() => false))) : all.map(() => true);
+          const sizes = await Promise.all(all.map((e) => S.sizeOf(e)));
+          let size = 0;
+          let total = 0;
+          sizes.forEach((s, i) => {
+            total += s;
+            if (flags[i]) size += s;
+          });
+          return { path: label, state: 'ok', size, total };
+        })
+      );
+      if (rows.every((r) => r.state === 'missing')) return unavailable('Não encontrado nesta máquina');
+      const result = sized(rows.reduce((a, r) => a + r.size, 0));
+      if (dirs.length > 1 || keep) result.breakdown = rows;
+      else result.detail = rows[0].path;
+      return result;
     },
     async clean(ctx, log) {
       const { entries } = await entriesOf(ctx);
@@ -166,10 +183,13 @@ const windowsItems = [
   dirItem(
     {
       id: 'win-temp', group: 'windows', risk: 'safe', action: 'Limpar',
-      title: 'Temporários do Windows', where: '%TEMP%',
-      description: 'Arquivos da pasta Temp com mais de 2 dias. A pasta claude é preservada.',
+      title: 'Temporários do Windows', where: '%TEMP%  ·  %WINDIR%\\Temp',
+      description: 'Arquivos das pastas Temp com mais de 2 dias. Itens de hoje e as pastas claude e opencode são preservados.',
     },
-    async () => [TEMP],
+    async () => {
+      const winTemp = path.join(process.env.SystemRoot || 'C:\\Windows', 'Temp');
+      return winTemp.toLowerCase() === TEMP.toLowerCase() ? [TEMP] : [TEMP, winTemp];
+    },
     olderThanTwoDays
   ),
   dirItem(

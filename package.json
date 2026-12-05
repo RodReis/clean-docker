@@ -1,12 +1,15 @@
 {
   "name": "limpador-wsl-docker",
   "productName": "Limpador WSL & Docker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lista, remove e apaga caches, imagens e temporários de Windows, WSL e Docker.",
   "main": "src/main.js",
   "author": "Rodrigo Reis (RodReis)",
   "license": "SEE LICENSE IN LICENSE",
-  "repository": { "type": "git", "url": "https://github.com/RodReis/clean-docker.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RodReis/clean-docker.git"
+  },
   "homepage": "https://github.com/RodReis/clean-docker",
   "private": true,
   "scripts": {
@@ -16,10 +19,22 @@
   "build": {
     "appId": "dev.rodri.limpador",
     "productName": "Limpador",
-    "files": ["src/**/*", "renderer/**/*", "build/icon.png", "package.json"],
-    "directories": { "output": "dist" },
-    "win": { "icon": "build/icon.ico", "signExecutable": false },
-    "portable": { "artifactName": "Limpador.exe" }
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "Limpador.exe"
+    }
   },
   "devDependencies": {
     "electron": "^45.6.1",

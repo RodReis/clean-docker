@@ -33,6 +33,18 @@
 
 ## Histórico de versões
 
+### [1.0.1] - 2026-12-05
+
+**Adicionado**
+- `README.md` com visão geral, instalação, setup de desenvolvimento e captura de tela (`docs/tela.png`).
+
+**Alterado**
+- Itens com várias pastas (Temporários do Windows, Temporários de CLIs de IA, VS Code) agora listam **cada pasta verificada** com o tamanho, ou "vazia" / "não encontrada". Em Temp, mostra quanto é apagável e quanto há no total (ex.: "75 MB apagáveis de 608 MB"). Quando há muitas pastas ausentes, elas viram uma linha só.
+- Temporários do Windows passou a incluir também `%WINDIR%\Temp`.
+
+**Corrigido**
+- BUG-010.
+
 ### [1.0.0] - 2026-12-05
 
 Primeira versão publicada.
@@ -68,10 +80,12 @@ Primeira versão publicada.
 | BUG-007 | Corrigido | 1.0.0 | Aviso de depreciação `DEP0190` (`shell: true` com argumentos) |
 | BUG-008 | Corrigido | 1.0.0 | O diálogo de confirmação podia considerar Esc como "Confirmar" |
 | BUG-009 | Corrigido | 1.0.0 | Mensagem de ajuda do WSL lida como se fosse nome de distribuição |
+| BUG-010 | Corrigido | 1.0.1 | Não dava para ver o conteúdo das pastas temporárias (Temp mostrava 75 MB de 3,5 GB; pastas inexistentes sumiam) |
 | LIM-001 | Conhecido | 1.0.0 | `.exe` não é assinado: o SmartScreen pode avisar na primeira execução |
 | LIM-002 | Conhecido | 1.0.0 | Testado em uma única máquina (Windows 11, WSL Ubuntu, Docker Desktop) |
 | LIM-003 | Conhecido | 1.0.0 | Itens "Admin" não funcionam sem uma conta de administrador |
 | LIM-004 | Conhecido | 1.0.0 | Após `npm install`, o binário do Electron pode não ser baixado: rode `node node_modules/electron/install.js` |
+| LIM-005 | Conhecido | 1.0.0 | Se o `Limpador.exe` portátil for encerrado à força (Gerenciador de Tarefas, `Stop-Process`), sobram pastas `ns*.tmp` e `3N*` em `%TEMP%` (cerca de 820 MB por execução). Elas só são limpas pelo próprio app depois de 2 dias. Fechar a janela normalmente não deixa sobras. |
 
 ### Detalhes
 
@@ -123,6 +137,12 @@ Primeira versão publicada.
 - **Causa:** sem distribuições, `wsl -l -q` imprime uma mensagem de ajuda, e cada linha virava um "nome de distro".
 - **Correção:** ignora a saída se o código de retorno não for 0 e aceita só nomes sem espaço.
 - **Arquivos:** `src/catalog.js` (`listDistros`).
+
+#### BUG-010: pastas temporárias sem visibilidade
+- **Sintoma:** em "Temporários do Windows" aparecia só 75 MB, embora a pasta Temp tivesse 3,5 GB, e pastas inexistentes (`.claude\tmp`, `tmp`) sumiam da lista sem aviso, parecendo que o app não as verificava.
+- **Causa:** o app só considera itens de Temp com mais de 2 dias (regra herdada do script original) e a linha mostrava apenas o total apagável. Pastas ausentes eram omitidas do detalhe.
+- **Correção:** cada pasta verificada é listada com seu tamanho, "vazia" ou "não encontrada"; Temp mostra "X apagáveis de Y". Incluído `%WINDIR%\Temp`.
+- **Arquivos:** `src/catalog.js` (`dirItem`), `renderer/app.js` (`breakdownHtml`), `renderer/styles.css`.
 
 ---
 

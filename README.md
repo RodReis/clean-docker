@@ -12,6 +12,7 @@ Feito para quem desenvolve no Windows com WSL, Docker e Podman e precisa repetir
 - **18 itens em 4 abas:** Windows, WSL, Docker e Sistema e discos.
 - **Excluir selecionados** de uma vez, sempre com a confirmação "Tem certeza da exclusão?".
 - **Funciona em qualquer máquina Windows:** descobre os caminhos sozinho (variáveis de ambiente, registro do WSL, locais padrão do Docker Desktop).
+- **Transparência:** cada item lista as pastas verificadas, com o tamanho de cada uma, ou "vazia" / "não encontrada". Em Temp, mostra quanto é apagável e quanto há no total.
 - **Trava de segurança:** não apaga o que está em uso (ex.: servidores MCP rodando de dentro do cache do uv).
 - **Avisos** de sucesso, info, aviso e erro, com tempo e botão de fechar.
 - **Compactação dos discos virtuais** (`.vhdx`), o passo que devolve o espaço ao disco do Windows.
@@ -20,7 +21,7 @@ Feito para quem desenvolve no Windows com WSL, Docker e Podman e precisa repetir
 
 | Aba | Itens |
 | :--- | :--- |
-| **Windows** | Cache do uv · Playwright e Puppeteer · Cache do npm · Crashpad e VSIX do VS Code · Temporários (`%TEMP%`, mais de 2 dias) · Temporários de CLIs de IA (`.gemini`, `.codex`, `.claude`) |
+| **Windows** | Cache do uv · Playwright e Puppeteer · Cache do npm · Crashpad e VSIX do VS Code · Temporários (`%TEMP%` e `%WINDIR%\Temp`, mais de 2 dias) · Temporários de CLIs de IA (`.gemini`, `.codex`, `.claude`) |
 | **WSL** | Imagens do Podman · Cache do uv · Playwright e Puppeteer · Cache do npm · Pastas `target` do Cargo |
 | **Docker** | Cache de build · Imagens órfãs · Containers parados · Volumes sem uso |
 | **Sistema e discos** | `hiberfil.sys` · `pagefile.sys` · Compactar discos virtuais (VHDX) |
@@ -39,6 +40,10 @@ Cada item é classificado como **Seguro**, **Atenção** ou **Perigoso**. Só os
 5. Use **Verificar** quando quiser medir tudo de novo.
 
 > O `.exe` não é assinado, então o SmartScreen pode avisar na primeira execução. Clique em **Mais informações** e depois em **Executar assim mesmo**.
+
+> Feche o app pela janela. Encerrá-lo à força pelo Gerenciador de Tarefas deixa cerca de 820 MB de arquivos temporários em `%TEMP%`.
+
+> Os temporários do Windows só incluem arquivos com **mais de 2 dias**; itens de hoje são preservados para não derrubar programas abertos.
 
 ### Requisitos
 
